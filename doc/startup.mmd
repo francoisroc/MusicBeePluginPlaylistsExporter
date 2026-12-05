@@ -1,0 +1,22 @@
+sequenceDiagram
+    title Plugin startup sequence
+
+    actor User
+    participant Plugin
+    participant MbApiWrapper@{ "type" : "entity" }
+    participant PlaylistExporter@{ "type" : "control" }
+    participant SettingsService
+    participant PlaylistExporterForm
+
+    User->>+Plugin: Open "Playlist exporter" menu
+    Plugin-->>MbApiWrapper: <<create>><br/>MbApiWrapper(MbApiInterface)
+    Plugin-->>PlaylistExporter: <<create>><br/>PlaylistExporter(MbApiWrapper)    
+    Plugin->>+PlaylistExporter: Start()
+    PlaylistExporter-->>SettingsService: <<create>><br/>PlaylistExporterForm()
+    PlaylistExporter-->>+SettingsService: LoadSettings()
+    SettingsService-->>-PlaylistExporter: settings
+    PlaylistExporter-->>PlaylistExporterForm: <<create>><br/>PlaylistExporterForm()
+    PlaylistExporter-->>PlaylistExporterForm: SetSettings(settings)
+    PlaylistExporter-->>PlaylistExporterForm: Show()
+    Plugin-->>-User:
+
