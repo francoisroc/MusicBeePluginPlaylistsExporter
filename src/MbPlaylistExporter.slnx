@@ -1,0 +1,15 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="DebugMusicBee" />
+    <BuildType Name="Release" />
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="../test/MbPlaylistsExporter.Tests/MbPlaylistsExporter.Tests.csproj" Id="fd3f6eb4-11d2-412f-8d54-b09f5598171c">
+    <BuildType Solution="DebugMusicBee|*" Project="Debug" />
+  </Project>
+  <Project Path="MbPlaylistsExporter.csproj" Id="f5d46ba1-6f21-40ef-9695-46105ccacd08">
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
+</Solution>
